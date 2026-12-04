@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MGMT 111 Part B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow left-aligned column; one card per step (announcement, code, Zoom, guidelines). */
+:root {
+  --bg: #f2f5f4;
+  --surface: #ffffff;
+  --ink: #14201c;
+  --muted: #56675f;
+  --line: #d3dcd8;
+  --accent: #0f6b52;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f1ec;
+  --solo: #8a4b08;
+  --solo-soft: #fbeedb;
+  --danger: #a8261d;
+  --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1412;
+    --surface: #151f1c;
+    --ink: #e4ede9;
+    --muted: #9aaca4;
+    --line: #2b3a35;
+    --accent: #52c49e;
+    --accent-ink: #062219;
+    --accent-soft: #1a3029;
+    --solo: #f2b56b;
+    --solo-soft: #33260f;
+    --danger: #ff8f84;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1412;
+  --surface: #151f1c;
+  --ink: #e4ede9;
+  --muted: #9aaca4;
+  --line: #2b3a35;
+  --accent: #52c49e;
+  --accent-ink: #062219;
+  --accent-soft: #1a3029;
+  --solo: #f2b56b;
+  --solo-soft: #33260f;
+  --danger: #ff8f84;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 36px);
+  line-height: 1.15;
+  margin: 6px 0 0;
+  text-wrap: balance;
+}
+h1:focus { outline: none; }
+.lede { margin: 10px 0 0; color: var(--muted); max-width: 60ch; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card > p { margin: 0; max-width: 62ch; }
+.callout {
+  border-left: 4px solid var(--solo);
+  background: var(--solo-soft);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.callout p { margin: 0; }
+.callout strong { color: var(--solo); }
+ol.howto { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-weight: 600;
+  cursor: pointer;
+}
+.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; cursor: pointer; }
+.check.is-locked { opacity: 0.55; cursor: not-allowed; }
+.check.is-locked input { cursor: not-allowed; }
+.check:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.check:has(input:focus-visible) { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+form { display: flex; flex-direction: column; gap: 14px; }
+label.field { font-weight: 600; font-size: 15px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+#code {
+  flex: 1 1 300px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+}
+#code::placeholder { color: var(--muted); opacity: 0.5; }
+#code:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+button, .btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.primary, .btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 2px solid var(--accent);
+  padding: 12px 22px;
+  align-self: flex-start;
+}
+.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+.primary.busy { cursor: progress; }
+.btn-zoom { font-size: 17px; padding: 14px 24px; }
+.backup {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.backup p { margin: 0; font-size: 15px; }
+.btn-backup { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 10px 18px; }
+.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  font-size: 14px;
+}
+button:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+.hint { margin: 0; font-size: 14px; color: var(--muted); }
+.hint:empty { display: none; }
+.error { margin: 0; font-size: 15px; color: var(--danger); font-weight: 500; }
+.error:empty { display: none; }
+.opened { margin: 0; font-size: 14px; color: var(--accent); font-weight: 600; }
+.teambar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.chip {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.teambar .label { font-size: 14px; color: var(--muted); margin-right: 8px; }
+.guidelines { max-width: 65ch; }
+.guidelines h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 22px 0 8px;
+  text-wrap: balance;
+}
+.guidelines h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  margin: 22px 0 6px;
+  text-wrap: balance;
+}
+.guidelines p { margin: 0 0 12px; }
+.guidelines ul, .guidelines ol { margin: 0 0 12px; padding-left: 1.4em; display: flex; flex-direction: column; gap: 4px; }
+.guidelines .callout { margin-top: 28px; }
+.guidelines .callout p { margin: 0; }
+.guidelines .notice {
+  font-weight: 600;
+  color: var(--solo);
+  background: var(--solo-soft);
+  border-left: 4px solid var(--solo);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 4px;
+}
+.table-wrap { overflow-x: auto; margin: 0 0 14px; }
+.guidelines table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+.guidelines th, .guidelines td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.guidelines thead th { font-size: 13px; color: var(--muted); font-weight: 600; border-bottom-width: 2px; }
+.guidelines tbody th { font-weight: 500; }
+.guidelines tfoot th, .guidelines tfoot td { font-weight: 700; border-bottom: none; }
+.guidelines .num { text-align: right; white-space: nowrap; }
+footer { font-size: 14px; color: var(--muted); }
+[hidden] { display: none !important; }
+@media (max-width: 420px) {
+  .wrap { padding-top: 32px; }
+  .card { padding: 20px; }
+  #code { font-size: 17px; }
+  .primary, .btn { align-self: stretch; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card:not([hidden]) { animation: rise 200ms ease-out; }
+  @keyframes rise { from { transform: translateY(6px); } to { transform: none; } }
+}
+/* Part B additions: the fact list, the three-step plan and the rule list. */
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: 16px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; }
+.plan { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; counter-reset: plan; }
+.plan li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; counter-increment: plan; }
+.plan li::before {
+  content: counter(plan);
+  width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 15px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.plan strong { display: block; }
+.plan span { color: var(--muted); font-size: 15px; }
+.rules { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
+h2.sub { font-family: var(--font-display); font-weight: 700; font-size: 18px; margin: 4px 0 0; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-quiet { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 10px 18px; }
+.linkish { background: none; border: none; padding: 0; color: var(--accent); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
+.done { font-weight: 600; color: var(--accent); margin: 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">MGMT 111 · Intro to Decision Making</p>
+    <h1 id="title" tabindex="-1">Part B: Independent Management Decision Task</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <!-- Step 1: overview + access code -->
+  <section class="card" id="step-start" aria-labelledby="title">
+    <p>Part B asks you to analyze a new management problem on your own, using the same reasoning process as Part A. Everyone completes the same task, whether or not they are in the research study.</p>
+    <dl class="facts">
+      <dt>Format</dt><dd>Individual</dd>
+      <dt>Time</dt><dd>About 30 minutes (1 hour maximum)</dd>
+      <dt>AI use</dt><dd>Not permitted</dd>
+      <dt>Where</dt><dd>Brightspace, in Respondus LockDown Browser</dd>
+    </dl>
+    <h2 class="sub">Three steps, in order</h2>
+    <ol class="plan">
+      <li><div><strong>Brief survey</strong><span>Research participants only. This page tells you if it applies to you.</span></div></li>
+      <li><div><strong>Part B on Brightspace</strong><span>On your own, in Respondus LockDown Browser.</span></div></li>
+      <li><div><strong>Educational reflection</strong><span>Everyone, after submitting Part B.</span></div></li>
+    </ol>
+    <form id="entry" autocomplete="off" novalidate>
+      <label class="field" for="code">Your Part A access code</label>
+      <div class="row">
+        <input id="code" name="code" type="text" inputmode="text" maxlength="30" placeholder="NL-XXXX-XXXX-XXXX-XXXX"
+               autocapitalize="characters" autocorrect="off" spellcheck="false" aria-describedby="hint err">
+        <button class="primary" id="go" type="submit">Continue</button>
+      </div>
+      <p class="error" id="err" role="alert"></p>
+      <p class="hint" id="hint">Use the same code you and your partner used in Part A. It starts with NL. Part B itself is individual.</p>
+    </form>
+    <button class="linkish" id="skip-to-reflection" type="button">Already submitted Part B? Go to the reflection</button>
+  </section>
+
+  <!-- Step 2: survey, research participants only -->
+  <section class="card" id="step-survey" hidden>
+    <div class="callout">
+      <p><strong>You are participating in the research study.</strong></p>
+      <p>Before you start Part B, complete this brief survey. It asks how capable you feel of completing a similar management decision task on your own, without AI.</p>
+    </div>
+    <a class="btn" id="survey-link" href="#" target="_blank" rel="noopener">Open the survey</a>
+    <p class="opened" id="survey-opened" hidden>Survey opened in a new tab. Come back here when you have submitted it.</p>
+    <label class="check is-locked" for="ack-survey" id="ack-survey-label">
+      <input type="checkbox" id="ack-survey" disabled>
+      <span>I have completed the survey</span>
+    </label>
+    <p class="hint" id="survey-hint">Open the survey first. This box unlocks after you click it.</p>
+    <button class="primary" id="next-survey" type="button" disabled>Continue</button>
+  </section>
+
+  <!-- Step 3: rules -->
+  <section class="card" id="step-rules" hidden>
+    <div class="callout">
+      <p><strong>Part B is completed individually in Respondus LockDown Browser.</strong></p>
+    </div>
+    <h2 class="sub">During Part B</h2>
+    <ol class="rules">
+      <li>Complete the assessment by yourself.</li>
+      <li>Do not use AI tools.</li>
+      <li>Do not use internet searches.</li>
+      <li>Do not communicate with or get help from another person.</li>
+      <li>Do not use outside materials.</li>
+      <li>Use only the information in the Part B case and your own reasoning.</li>
+    </ol>
+    <h2 class="sub">What you will submit</h2>
+    <p>One written management recommendation, about 250–400 words, under these four headings:</p>
+    <ol class="rules">
+      <li>Problem Identification</li>
+      <li>Management Analysis</li>
+      <li>Alternatives and Trade-offs</li>
+      <li>Final Recommendation, Implementation, and Measures of Success</li>
+    </ol>
+    <p>There is no single correct decision. The quality of your reasoning matters more than the word count.</p>
+    <label class="check" for="ack-rules">
+      <input type="checkbox" id="ack-rules">
+      <span>I will complete Part B by myself, without AI tools, internet searches, other people, or outside materials.</span>
+    </label>
+    <button class="primary" id="next-rules" type="button" disabled>Continue</button>
+  </section>
+
+  <!-- Step 4: do Part B on Brightspace -->
+  <section class="card" id="step-partb" hidden>
+    <ol class="howto">
+      <li>Open Part B in the MGMT 111 course on Brightspace.</li>
+      <li>Part B runs in Respondus LockDown Browser, which closes your other programs, including this page.</li>
+      <li>Complete and submit Part B within the time limit.</li>
+      <li>Then come back to <strong>alexhoanganpham.com/part-b</strong> for the last step. This device remembers where you are.</li>
+    </ol>
+    <div class="actions">
+      <a class="btn btn-quiet" href="https://brightspace.binghamton.edu/d2l/home" target="_blank" rel="noopener">Open Brightspace</a>
+      <button class="primary" id="next-partb" type="button">I have submitted Part B</button>
+    </div>
+  </section>
+
+  <!-- Step 5: reflection, everyone -->
+  <section class="card" id="step-reflection" hidden>
+    <p>Part B is complete once you submit it. The last step is a broader reflection on what you learned. The instructions explain what to write and how to submit it.</p>
+    <a class="btn" id="reflection-link" href="https://docs.google.com/document/d/1WeHnvR0jd5XnQMM0jB6YyQ7ZWZQD_NDgGQfFV2qgBSM/edit?usp=sharing" target="_blank" rel="noopener">Open the reflection instructions</a>
+    <p class="done">You are finished once you have submitted the reflection.</p>
+  </section>
+
+  <footer>Problem with your code? Ask your instructor. <button class="linkish" id="restart" type="button" hidden>Start over</button></footer>
+</main>
+
+<script>
+const DATA = {"salt":"VL0ymSa7MiMphsMYw6RWdQ==","iter":210000,"entries":{"00c7a59cee0bbbff9cb42834aaea4f82":{"iv":"MiPhk4Yx9Sr8HaZU","ct":"h41sQbnYXfqTM/brCtrGQTWfku9iJ2LS7A=="},"029071f61a558512ae6f4106c17cf421":{"iv":"kYPRMFnwiai2C5U8","ct":"J3GduecWNeZRHY+DAyjoE9nXXKiwDjl/kA=="},"029fca14793000989dd2f966b470a1fa":{"iv":"Msz6JrjpDdeme50I","ct":"veD1mF64QFNnrHQ79ke+O5hLAQwilT0lQOMHNaXkmcY3obBV/YBLaPTaNtgiAgvqMD7vIYmUrBBJl833HTSbS2hVn+a4ckOt8kkZroerKrkBf0y00g=="},"02eae81c9be54da7f3032fa77532c525":{"iv":"gEWhosfuBx5LAAzc","ct":"ixzrtTUcjLys9Jm/vfJWlEylusaJev6gXQ=="},"045d139ae1f164f8fb2fd94a50a35ed7":{"iv":"FhxSLFJqUmDCw0Sv","ct":"14RkSmb1/ZCv046LqkUvHpzGFHKUQcmcSHF7ZYl2OQmd3xX6OJCbMtsj+jfU4g6JB0JsKm/u3PwRzyyrHq9G9kdu5nhmcLQSu+MBzC9nvV99/mIMnA=="},"082d5188801f0d6b0d213f61b9f24a12":{"iv":"9LU5+Z7VwC2zvw3h","ct":"B9zDQK0c0MZh9IJYAWimN+bK9JYUzBnOqg=="},"094ce4ad45f8e8c11687905817102aa7":{"iv":"JHldVnNNhZlmUxlW","ct":"rh7p4twUyOZjEx27PPkIhmxui286qcrMycpn57+qzSjqngItQ2WRjEo6Zyp0xJsZRkj3QsJz+KW0MBKmpSuJOP/L7mMTktSVX+Py3nNkUor/JS0k9g=="},"0a9c41b8e1173f284ae9ac6408400da4":{"iv":"RmKEzcfDucSitkPG","ct":"R3TuprqqfcsW0Tq59oZjXA509g96Qrsasv8AAhgUsvZ7AsfrfKSYhI0Ax2GTRQfOk8jLvPFwQK0rWH8WfmySvTtG2fu919i1UFIsBYOYKVdF40i89g=="},"0bac80fda4abd5a80760098f799d6007":{"iv":"pPypp5R/S45Ml+AQ","ct":"qLk+Dv4Ro2pcLPNl5ra+dDbQWzqLOAJZ/a98CacLpH0oTDLxz5p6CIkYAGiQ2L0awuTMwieDMNQBWrZlPIUwnT0xTuBh8E2DXNnIndqipKRtz0BqVQ=="},"0d7fc8e7cf41a15ba57d0f1537c6eef3":{"iv":"XpETB5vsHjLb4x0W","ct":"kZRdMIW1qoyfYCdLkUUWq2Zv1iXlmGjJVw=="},"17c4eb67023f653b4724137f798820ab":{"iv":"BZUThE3wyZxZG4QE","ct":"h/AZMJzNVMe9NB/ddZkQsEowtruJKbXwDw=="},"17fe6aac0240b336f52087f8cd9a9c2f":{"iv":"GK9vZJ96YFV31cUt","ct":"fuIlnHYxKGKgyRH81OJ88BrH9/Js3hWVoA=="},"1bb10e13ecd49a29d2b74dc8bc622c40":{"iv":"D0WvXW63t5bpV5kl","ct":"ZJCSGNxYQL02reI7rK9JQoZxNUhVzv/Kfw=="},"1cdcba0c11e8186df88f62c397509353":{"iv":"57NpWGHxbqDfkZmK","ct":"UHr5Eu+DFeO0jSP8SHED2ZNXnZPMvZ6LUw=="},"1f473b67ded5eae59ccb22fdfe5df81d":{"iv":"pT46hAf6ffp2mXO6","ct":"dn4eZgP/AcZ6cId28alRvgXGKyMjTXihCg=="},"2104e7d038f063c5ad43c15de8e76740":{"iv":"IHApkwQ4A8ZajKva","ct":"JPWtLEQUHpwaK+yhui6d53tqOSNHHSYbeg=="},"21f7f5f85c34fb6ace551b7407e35c1f":{"iv":"OZFXPJwTf0hjpBRU","ct":"87mXeLLQ4vfbO09As+v79wYUGsdQmX0Os9m9vkEDRRHs/WPjPaHknSqgRrmTqRRE7AN5VyZyq2BNEm/2p0/cU3ZI+4FeN3EHpEWzMj1B6bIKnr2JBA=="},"23d19839ca366f5dbe901b01a8955af7":{"iv":"SQKMVhvFtaOwqvLv","ct":"f5aol5/w3U5w64cPer8/cByg7545b2wIja8VBMOwY1tROc14iOVkU9T8AYNqtJu8zzZgXueyK28ZhaZ5SMLoCFEnYWkRvZ/VErNolHkSBZreLKc4kw=="},"2b663828424228b73decf0aa09cdb36e":{"iv":"wKmxnyDx983fFpE0","ct":"Ns+h6x3ntvu1qwY0gHv8+txNiFTRnk9fDg=="},"300deb5910e4baceaa1ac4f8f12450b7":{"iv":"g0sSdLnzFxViKCaQ","ct":"dP4rlH9V2t6y+/q7V+KH4TmJC8u624xZGg=="},"3044f8d832ee70e000289d6570737623":{"iv":"Yp+twjhuuTxXgOoZ","ct":"oqi7tnOs5m/W2fGeQkwDlakIKPXvGa3k7Q=="},"30596ec21c95b08aa9473a8be47cb04c":{"iv":"kCgM1sWMaRV6hnqQ","ct":"7EqQlcWd2bK/4MnLwM5VI+KebUfjty1L2A=="},"3063357ffd47eb32dfb97895657bfb80":{"iv":"D1doOWiC7h4UridR","ct":"N2+7aHmXqrjVv/q3cI7qRuttHVMxCTUIig=="},"30a53944069db5484f6a1e1bdd7be2da":{"iv":"beUws45NG0i/OeVl","ct":"n0WBIGV8Ne/BiomLz8bkNlyAHzBggROtew=="},"314ad5b38aadba2a4197abec207aa79c":{"iv":"xKdFMGLDGA/W/3H9","ct":"MQlPesbfGh6nOeNGYtWxuwpDedihw09NBQ=="},"33194239a878bed67955a7be80e20e30":{"iv":"6Qlpycm+B9kmo9ns","ct":"NqVwrUx7rAEN6h4RGMQzvM2oQrh+rsq1iQ=="},"34fdbcc9249e3f80812ff4394d24c123":{"iv":"MgDH3wZfamIu+qIz","ct":"DCAScFSKiChhJ5ZrkTwRSG7edJRqZ5FwKg=="},"3730f7d0801bdec653fe6b8ed34f68e2":{"iv":"3yeAmV9iN0OpNlZG","ct":"OKe+DON5iWe7XvYDQlyDZQIuDiXbKD+IZw=="},"3ab5ba5cbaaf65eb5011b416e182efed":{"iv":"c4P39NwE6oQlAcet","ct":"I8jzB3byn6M4QfmzJrZ9bXbedpj+lWxhbA=="},"3b3f92fa2d29e4c9856feab99ea730a5":{"iv":"jXB0SUcxkOEL3jru","ct":"jxYD43hOrt3eXjpvOZLgRg98ah/LVhhq4w=="},"3c465214a3a860b578d06432f1f56cd3":{"iv":"vmNg499XgLLHQPWX","ct":"gur+p5lm9MM4kWrkW92YkRvi6sogz53whMc0SNw/OXF3r4CdY9jEXKjnSQ4HnxnRm6lqQ7NhbeSU0vB3YYN79cUIsAOngCpDP1nhtozBgfqxtnqSZA=="},"3df64cdd960a87acf1f9a8e7978a29ae":{"iv":"TpVu+H2HnKoWTvnE","ct":"38jV4d4dypg78Ns7o1/hcstCLNzDKDnd+g=="},"3f15a6c9da0f3cf954b1577cface007f":{"iv":"Eem0riScxQlDVfP4","ct":"XdI+gQkzaXwGVC+IyvM+A70H1AvL2PykmwEAE/PNPHckW1c7fdbM7QnQXF5YGcxT7t9EwKty0h0yBEMVLO4kO6KIYYjiLLuAPx+4eOBmTo8pfOEXlA=="},"4254344497c4cb0f939eb0b913c5ec76":{"iv":"Yp6gWnxwb1H0Dyny","ct":"ZsfPxUdf8Phbc531dBfEn1Xpus9W2PmnNw=="},"43c39c22e722ec9e2fe4214318567d28":{"iv":"TfJqD4uieuhljZll","ct":"PACL8IYCy0xcshjGJY1F97DANEIR4nagIw=="},"44d0e6f856381822e0ad68d2a127bb5d":{"iv":"94GwYNlxEErlmDvM","ct":"1eeMHV9Fa3MOJfc3D2J7x8/BnwtxuHaxEg=="},"478d9207d4840a2477972b2f0cce4564":{"iv":"EOGswERGHDd9VWbQ","ct":"PDdsXD1WIDIZNR+lSIcrnVAorKOR8Z+13Q=="},"490a2604187a7f3bb2b1881f597252c4":{"iv":"lCO04WtRvlyBnRHW","ct":"wucEDiLiLSwaEeO3IumRsIMpLcbUJQvXAw=="},"49743167df6a51819f2666bc9763ec02":{"iv":"B8NW2maPSDgtTUw8","ct":"1MFVd+xKhV7tbwiw8s6QN0JtnPbPSmMSlA=="},"4bef7db8169ff93c930cb7459de9d4f3":{"iv":"sffS96793pXQmQ1s","ct":"PcC9E6ebW/AQEB+pLV+LRVuLZuaXLE5zJQ=="},"4c855169e17a0ab9006ba41438a95e44":{"iv":"trtmEvm5Y8rRu5We","ct":"hJlMgs36UYnwQNaiwPiyY26lB2OltLneuQ=="},"4daf06a11031d4c482a6dc1b3650af4c":{"iv":"fxNgOjwh+ErtiH6d","ct":"d5hhJMcVhLWcGaV76H36NSaK+YaJBgKkbg=="},"4e0e5ae8675acd18e470cac86636a310":{"iv":"9DLkgYtuACxKSSBx","ct":"5BcCvM1j6hoKG5fY5SwkdQ241QG3Ux37vg=="},"4eb72983f1cbf3ac16cc178705a235f8":{"iv":"WpJykQbgHNcvpgzB","ct":"PgLSBjlcGw5qC38ybvkSBKJEVl0iBKpyDw=="},"4ece6a4c985d74a8067762abef278339":{"iv":"F0qbVGux6WeLPGId","ct":"qJmT0g+4BmYzvTLnBRyQl1ysoKvz7+vSEA=="},"502ea79242ae11e0b36b2d8875a2603e":{"iv":"WC8IdKbCBLxol474","ct":"FqD00QA15zFXuf5Vq0b0Gr9YJD7ES3EBztc7AFwa0giWOGK6Yc1IvR5kjMJk8TGMDnJ+BYo1HB02lyoUZ3DZ9TI8Uk1YveHIpLC4RIbP60YU04h/uQ=="},"5295338283b21228b6534c6280a1d828":{"iv":"OpCN9ACmR6LJNrXZ","ct":"G42wx+SwV/7RGqQSPoNLC8J40zIS7S/Xdw=="},"5543647685adf55bc5c5b5afb50437ea":{"iv":"iNvPGfzK2KP85vWP","ct":"6prWbwLHMheZSKvQOPp/pZ0CFkWF/gYJrQ=="},"568cb85d25840b3b26873750aebff6d3":{"iv":"m9AWExIVeOGQqrnR","ct":"HQATaesF4HvxkIV8uR9sHUprvx1nG2hQPepzzi9hbkz+3hJrcVfOEvmD0p643rSelioMVoyMZcN4fs3Cd6ga+aE10X4jQLBiZ2G6jCFMkpytHwtKgw=="},"57e293156c12782af494a51a80b5f498":{"iv":"cCmh+E5vCiBYFXLG","ct":"mQK0Teq5nqvXZ9KuOL1Pz97sFcy5tuyeZg=="},"5880d2b29f2fbb953cb9184e6b3e3d94":{"iv":"m4AGd5+trBa6oYVX","ct":"JjDovZBi+1IePGPKCXeZLKJKLjGxiNfwlA=="},"59b4cf0c3cf215ddefa0956ba7170a83":{"iv":"1PqWHc2yI9xIp3ZI","ct":"iJF8uhhoJDbuerbwYrUSes3o3DeLMm2WSg=="},"5d1d760a5ab28f0c05f116f598914289":{"iv":"TNyLyUbSbXRWk0Ik","ct":"61Q+ubT6T8vOmHwghTHqmMVYpc3fTA+TUA=="},"618edd279f54e95a147bfd47732dedf4":{"iv":"sY2AiWouQEaPcqmY","ct":"tcEI/NZqwZEy/epcPPrn/xB5yDIbg/hMEg=="},"62ed10fd2b00b09fe419450bec792ef5":{"iv":"2P72bCFakLUjIewt","ct":"sRkU9GRQ3S0xqWtZ42XiUXKT8RV74P5iDA=="},"63ad2f09211508b6907a9a0e9a1fb8f8":{"iv":"T1XGH3s5c60mBg7l","ct":"cuRvmok8IwNe4Ng/zVXKJonsUlpjfNMr7m+Go+CRhXVqoIja6/1C8YxAOKBRKqcZNyia2If2JmxuennfHcoY6Lu5K/AoKfTV3mnAE/v13kCdtGRWIg=="},"65e769ac715aba42de0f3c2852bed4ff":{"iv":"bEt8hz9tL5qJy2rX","ct":"z0j7wgVOiTrWl4frqY7kmM43RmGq7V3RSv/C8KuSOaqXNUkhXJe5T9otif8XiEWVTVMbKWCmNiHSJCUeePah/2Ycw2avIJAEwovrdxPU6XWwPDYW1Q=="},"66082361cb6d09d0590c4b6d40b5afca":{"iv":"AvqGjzyTSSyOOU8R","ct":"jcePbP8XdsioUo+iOYIHJluoDUoN54INpA=="},"666da3856ec1e74889792b381b1be927":{"iv":"2H0QbWzwuAdtscv5","ct":"S/EtiRZcwEQDFALx6gGS7yVRYAnCaLpsQQ=="},"67656ef5d35bd44812decd3cbb92ca44":{"iv":"6OuPz8vBQNi/CfRR","ct":"PCqFkVURP0L1Jne6I5PBJ76FmBeB4LV4rA=="},"676ed3c8f9c08f2ecbc93fbed34d7534":{"iv":"v/wxWa4n9aXCEm2g","ct":"5/HHhFIe83l0mCvVRjaxK7IEdhewis3v7YZDy+PYHJQTzLWwdWSzPZvdeVLWYMUPTpXIjtR5RVKQG34gmT5t0rz1orKPm1R6nc1xwFAdhwbd459qLw=="},"69a9970bd42ed224438a185cf927caad":{"iv":"334iYokQY/hA6zk0","ct":"l4FyPUyqhGTc3Y7t8qZYscLTXAsThT5urQ=="},"6c928f5707c1c04d6c85abd815fc62b9":{"iv":"n71wTt2nyBVYO2SK","ct":"N0Fs9Jm6vYsFoZ+g8kgbqlhFPRmW9Q2UxIN3APfrw0FAvRJB1D3IdNHFfagkOi8n4t/TOdQor/Htnu2MZbblraSlzs2Nbvqa0919Xht0SPdiL4SQ9w=="},"6da78c6d0102395ea1315fa8c27fabec":{"iv":"uPx4rimxaO+yNdse","ct":"EPExXFr/+EyRNA4io+3IQaUR/dt/7RdYJw=="},"6eccbe82b6ca07eb57f6c59f6ec68c7c":{"iv":"s0Zej+oiVRXZYJRi","ct":"PBnP5RMT3dHjdvN1Vj/otXsVvSITrdj+Sg=="},"7174dc9935c25c510124b25412979abf":{"iv":"mDCTnNLrrNX7xVrd","ct":"rJaQiZEJzf+xR5u86PBWGFQrlwAqfp5sGB6yHxrd7Pjro0ehva1UZvZs8CGNxPEiKmS7uCiglP3zru05G/exQ13rgsg5mdqFWAtfQuuoor/ThnkA4g=="},"7813ca6f1c2eabaecddcb5e8e1ebc381":{"iv":"wjBgKwizvg2g6XWD","ct":"NqT0bKnShMX3I8hENUlPpYXzTMMFlIgKYQ=="},"794733fc9267907b6112ee95302371aa":{"iv":"ZYzEh83V76K/qgfb","ct":"dfQPiGdYm8UMg/k0jChHxZjXM38RPfl44AamyKvoRAZFeYW2mWL6UvxHp5dqp13X8gk/zR8x0tCnxflhhgoFQ+WpjI3k/BM0/y7F/5O4UhbmRuLEDw=="},"7a74708d2de5bbbbaee388799a85c4da":{"iv":"20EbEpQGdYnZIvgS","ct":"45TgTuuYv/3fVELccXMRWs0zmuKhBqbMXw=="},"7bddb7afbe4283050f89f02bfb581a05":{"iv":"wFmFeUubv4M6VaNc","ct":"6UOL41k/sapkR2zBctBltpk9jrK7QF74ZRMyDQXiaUT6LTgX9CwC1btvWzi/j+s7/jbZj0Hit2RvuBy/C38lKZUdHer11lIdSnZyAlJ9DDFqyejvGw=="},"7d6253bd8382309c66db94c0b717e3f0":{"iv":"mXLKpZpWwJg0kb48","ct":"NPQWEmkzpQMNvopAMmbu7PW+XasEVBENTQ=="},"7d899b9883ea19e1f40d2fa2cf478c3a":{"iv":"QyI3P1X3ZP7nApFs","ct":"RWj6I406wlBKXMvKH+bLfr3GRWr+bfaUPQ=="},"7eae347549d1990e15a16fff2820ee0d":{"iv":"Z+XrjcpqZkIBmV7T","ct":"WKapBDMtSGCzVyDJ80KTl2TEG916WDxc89Iyxgpt0k2WZPIU3LVYiu2tyqQ4s2k937Pp6cTnODlNtlWU/IQ3Uqpjgfw+cBdMmMo/fGL0rKGyd8asxw=="},"83efe9a8f6adc454e49a20506e4282f7":{"iv":"DLxPnOFNQlnKaitc","ct":"H5UHR8WRqnyb9q5d08AY/CmOiOx5yK2biw=="},"87ef1cd42616df85b830592987a29a4d":{"iv":"t/pXh4APGXL9klSf","ct":"VMi18ENpQeEKbk+2pz71FHP2MHs8kcMazBYLbGRD5w3r0aTXglOr0bBQWcVziiLwSjqy2H8MyjW6HfzIuLdGSWo2E7DaA6xhZ2cBLpSszHMdKcQU1Q=="},"8952d2421422bed5ca3f1a6bf037e1cb":{"iv":"LmeKyLIC965wlxTt","ct":"1kvzLdD7w+3rFlVlZA/9jZ1yq8bDDMjW4Q=="},"8a6ef92d5364e488ff8cd1f5f20e758b":{"iv":"zeIJ5GSJJS2ZpBJL","ct":"h6k7CXGLVNXjW2Krj8ek4BoFBDd4L6OONA=="},"8caa2475851b9b1d3e714fb17b3fa98e":{"iv":"ZRLEKCC3QYJh8369","ct":"FdTY4A6GTHWUxIQTp3ivFzVGMDd59x8E+w=="},"8d7bfc36b9f5e6d411dafc29c365bef1":{"iv":"7NQoORMd/dz4JAFa","ct":"KXIsYECN9Owpb5R3DfJy7/WkBNjvn4DP/Q=="},"915f728d11b04d870c68e70570d4bb70":{"iv":"IMQf3E478V/TzSIJ","ct":"45QVzxUvkza0/9M4yWw8WvQy+0JuLburHg=="},"9272e570d037d88697f3aa6b725769c2":{"iv":"X1yP8f/iVPkfWhCp","ct":"6HaYH+XChTc2Se6jMWzzMNxw26KD0BnnvQ=="},"92e0803b9cba10712722f9e3968a04ec":{"iv":"pmlXMI18Wp3xVuxN","ct":"HDDgwQyE+bVyxZsf2e5vxaWkMkZKrqlyJ+rOajv5HGx2Un6AtLFLEVkTFFA+l8/i8eCMKKfsY0Yu2GsnNj8MaeMeIWK3rur2FETHeJQ0rc1gaIIxIA=="},"93cd8d258eb6d1227fac36fba105787a":{"iv":"nE92XpYnj760zoN4","ct":"zRUnJ1YWZt3slcEx6C9Q4/PwaiGbziV+Bg=="},"96d142b2a1d5c64e9b97cf9342b5fbc0":{"iv":"eQaWx1RwverfqtEo","ct":"ifhnbpOVdEQ3yg+hpii6fBCBWPAFVBnAxA=="},"9adef38beefacc731cad7fda78c50352":{"iv":"Ei4nHeDcPCDuUHA+","ct":"gpHlInAIDfh4zCv6xuGQ8uurNY/Gw+AHvXaCu7paNwPBHOsS+n2qgb0LqkPGg9aIy5gJd5h/+c82IHzUsed6LnbJzRgbjWL2ngfd52dCmXZHoxSsaw=="},"9ae21435e51d19f8a4379f9f3f20c4fd":{"iv":"x16NGZeFfQ9MSTSR","ct":"EkrxJGFT6jh1ec3MOC2a3VkWLieEi0ObrEPL1+iPH6pBf87s7UAo85y20gFEeaQUL4CNpnvb6RG+12ALYvq9vXJxmjcM0W+wo/Ba0e1v29gWnDnYoA=="},"9b667e27aeee5dff6b5697192b7e0b86":{"iv":"SpQJvS1q5OE1DolH","ct":"dVvtrYfiloPZTHput/OqpuxnQv312Nh2aA=="},"9ed2ec724ec894ce0ae8cb6a24ae447e":{"iv":"gbWW6SF2QBWRqLUW","ct":"RAeJTHf/FwAz8zxmf6T6arDxIGUnAFczgg=="},"a3be38620caf8814eb671d8151373545":{"iv":"Id6KqmiPEmxZZM1o","ct":"5NPcBJ0FUUxPPTYczPghTsZZPhd1mvDWhA=="},"a58386ab7c720f12e81de92dabbede13":{"iv":"82h/r/FoER4MMWSY","ct":"lz37AXQRmH3UTLOzM4kMCVoIw8rXI0aocA=="},"a607efb2b7d7b01f7c2982b8c24a3553":{"iv":"1hBpLyOTJcppkLSe","ct":"NkXmK/HhW+q5rEg3s6FJRH+sE5Zd8wuPzA=="},"a74d5346c8aeb1a70597910ba28a6a30":{"iv":"uoaeATSlmzHw729v","ct":"TskpGIqOGSfj2Wd4bvLNtKSuNPzjUKLPnw=="},"a9081454b907ac1528efc8f7c4ecf39f":{"iv":"OtLMCoW/3iz/6ymq","ct":"3n1aIwuNO1AoYgy8O5OUlGoiyffmTXSThg=="},"aae4e2153d83cb9bc78a59d7e5222a91":{"iv":"XdWzOIbB8m3TSKAE","ct":"INr24phvlI0gxrRIUDGuY7TpQfiP4cikeA=="},"ab817945013c18ca4d80b9b1e23caa0a":{"iv":"Bi6hxdImUX00wiXz","ct":"SjQRwKbFzWTpRD8TxGm+Cp6D5bRC9DtWFQ=="},"b03a8f2a1704bd9a781aaea03cbe60f1":{"iv":"7CCaufZG6v5qCsy+","ct":"pthkQTlLFtHOFl+oPVife73yuO8yEg01ECsZvcfz7eHQAMkniBDpPYGAt3ukbMIM11XXj5ceBdYKi5SSK5FlRkkITSJh0Zd149DQC4iIUYDGyozM9w=="},"b60993b52654a3eff570bbe81d282e96":{"iv":"hEBckcDxzOQ0ts7I","ct":"Lc8rozcG+H/6XaWQcTkSwd+X8H09BOF0BA=="},"b62982367cf3ea265ad54be2ec113626":{"iv":"Hi1ujvcDvL99w70d","ct":"X3s4ntubs5PpvQ4a8NEGf7o9VwCaMSLoT7Htn5FVPIxWZAv0YrRw2dTs66QPeN6wtA3YEZJ2HlGqh7jlfReNZ1n2cSVjndj0WUAmQlHGA2d/jmEt0w=="},"b650fecb10d03935ae4e9ed1bf8a29a9":{"iv":"QXD8W7Xt+gvYXisO","ct":"l2ZQIiixhhR1LSwvKLh6MS/fJ6dMOvbQwH1vbw2GVqaJ82JplrOHyjnbispZqu+JgbMEq//SbnCJ9pkPmMs7GRmGM0CbhF+rvH3fhTLQHdDuxIDBQQ=="},"b9a0382b9aef67adb3a07be88bd73347":{"iv":"XTvVDPm1aoysbYND","ct":"8gf9Y+jiM/XjTPiYUznGq1ArOSGYqvMq/w=="},"c02add2ee79e047b5d18e2eddcaabff6":{"iv":"6+SKkgZBN54bfwhp","ct":"1RuN4tS3qlXlM5Nt21WkVDOzSemFWtYlNA=="},"c1eee85a5a3e8ccc7e356ce2aebeefe3":{"iv":"xpppGdX9U8jiljSj","ct":"HA1dzInSk8hq+buzdNnrow/R98Dqg96l2GREsKqxwz1CHj5XJurPpmo+iVCUW/yTuUSVryMJOWzIbqp20NkSbZGfO6XN7UwMrxbEsfM3Tgmwc1BzgQ=="},"c6c7360a3c45d40c1442e82501b57949":{"iv":"wRycAvHoxeDS+nqG","ct":"wKDQIoWFocXZP+lGn7ViQZz6R1jNJZ6/DA=="},"c6cd089ce50297814db5537853c0dd04":{"iv":"h0ojapCuSb79XONj","ct":"mCxDqo+RVZUMLDss7f794H8mEhRmphXZVd1NcH6lD+hW6vPvWmJGGsR7SHXwlRwS2Mwy3RAdkMPV/ShJwwOqTp2IV1bfHpbfyGYPHFMv5e6L2kh00g=="},"c7291a89193d63b655243e7d8174f0e7":{"iv":"S3s4CObE0ezmhThu","ct":"LVcknQnVUgbw/3rKI9wULc+gEtbMmMHaog=="},"cbdd10d24e3376a1555877251ee24259":{"iv":"nifnKuPHn9LPfHuE","ct":"Y25R3UyAiS2UmnBAW3gM6eCEjuJqHtv9kw=="},"ceed77b0c93751d7865bab64cff6a3a8":{"iv":"vrxkxGUW2Oe1RIBN","ct":"pxedBO863nIX3KPA+hjCOzPBT/mJG3D8AkLc4YZE0saYRWyT6ZGuBYNbSDW6qp/Yoi+1y1lO/TUgb+JB0tGi3f3nd1q0E/eiqKcVzpe5hdZPGpO2YQ=="},"d3306aa7f84c7191d70ae88326d71f81":{"iv":"Di4tRMZ4MwFlSpfy","ct":"/22uzy4009dRnBqox5kJKrIbxswUsYqYySTH+LjcAg+yfUZE10PkzuO+s1QjmanRLuoNv7MDdQKnewblkIhnU0U3U5O3Kd7ZMPEwm2mherx7uY7hNQ=="},"d8c977abd9502960da27c2f1adf770ff":{"iv":"kOIIT1n9DeZMKvXO","ct":"PjpBPoE4r4Ui0UFgIA4wso7AiBGlJ/emXA=="},"e351402e4a285a0fc9ef37a10c1607c7":{"iv":"4SB+bRWFd8jiaOW8","ct":"DMv5s7JH8s8vbRSYCBckp+4D35NVVex+1w=="},"ea7a049fd4e326d3684d0babba87ca91":{"iv":"IyTh4uCmYLWI1pMS","ct":"6+uNcJRnqwY6RMzaXmTijgMECM8oyxcVjCMjwzhF8OAmUIpuHReUh6hRIPDeVLq6zMWOE7E+5xbLSjV1ULZB6djHE6xw1FuBXWZQNVmM+wZVdKyfuw=="},"f208e72ff0adcb5b807cc151af170512":{"iv":"PuirrIgDjBNDPOvG","ct":"fn4tVJwWak77M+/Kzyw+88m7jf295hAF1YEopPs+99WySG6Hm0VjqSEEJzQaSuJxsCUsbSPX3LnOs1cmab+oVXHxAgJJpTPcp+8G/aOqvGq2XX1JVA=="},"f2ade3b318e02ec4a592a8a44a30bfd2":{"iv":"5hcXwlAlAt0VLk7X","ct":"vuwj0bBePCEdrqa0OGtHP7SqM8Wr/XVmaSW4W9lCcdZ/YXCEEZSKOdREa7seDL3V4arOnjuEu00DWULck8FsD6F7z+hiPYnhvTMv7KI8y8XHQngO6A=="},"f2da07f1b14d081efcbc6674f4ca73af":{"iv":"Fx+oEiyy6qi2x5Vi","ct":"DiRkgp+yuLkl0gmzw97Fr+ZZsUxxf/Ms4IrioTQ19gBa+0Q9VFygv3U9ynmPeSLvAedMfNqOb4dSjNpjqyceGJCsbsNvEMZjxWmdjEWly0HaxCa2XA=="},"f59f69e9e8f8613dfb11a6d62a0118a7":{"iv":"ArWuje3ES5qxBknM","ct":"+IYePNJ63Kh6ZdTPuZzAg46dAYdadCkutMFht7l2fmn5NdRbDWEeXedvqtfe0Y0rGrBirAu182RqiCDtQQMiJS9fFWhlE3FUcTjMCbT+U7dMvOnTcQ=="},"f975915f00a84a8a671d55a23da47fde":{"iv":"WymDiFXO6rlgY5ZW","ct":"gfTdTdUlELyiVT3wtYWzIjvzc0S4nVgi+w=="},"fa6e901306d17e4b51be0be4b40278e1":{"iv":"1I4gWWFKnWU1y730","ct":"K42Ldgxm6NV1vW4dvMVM1uJxkssIvA8kge7rPrf1Z4fZXL2Hudv8YH13DRO/zxZREfSeZ8K09Nq7Z/8cvevMhQfg962ZW7LnfuOEnDTO3mPFQlCbBA=="},"fbd3ba6fb10ed71e9111db3dd1b6b277":{"iv":"CfMXNz7yadfVVzqG","ct":"5fZ4dgv/oT4gdMrQvFgVn34mFDmOpTJSYgkcedaNOP1a3WB6/27ngH0Gs/PQWYdY56GERTSdgWiQxW3qkdxqX6JpLoYND782Bpw8jsVtig0lSOxL4Q=="},"fcbbca3e7600de6f891e7bd35c70b632":{"iv":"6pWZo3dbADhjssbc","ct":"TFL+JA8v0zvSzUAFF3TgyTkMtm4KFytmsw=="},"fee8e64fd86b2ff4c4f69069f1db8d1c":{"iv":"VhpBnuos3anX9/FH","ct":"xycpzoVwM4gRefmXb05msXUIPF9misrWl6hLo4dRn0kYCo0tLKAHpDkTQgDeN89A1a5WcZEosEOJrlZ99D1ce5mSzlTXGIrazvb4i2z1O0eLgbGETA=="}}};
+
+const $ = (id) => document.getElementById(id);
+const CODE_RE = /^NL-[A-HJ-NP-Z2-9]{4}(-[A-HJ-NP-Z2-9]{4}){3}$/;
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const hex = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, "0")).join("");
+
+// Progress survives LockDown Browser closing this browser, so it is kept in localStorage.
+// Only the step and (for research participants) the survey link are stored, never the code.
+const KEY = "mgmt111-partb";
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } },
+  set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} },
+  clear() { try { localStorage.removeItem(KEY); } catch (e) {} },
+};
+let state = store.get();
+
+function normalize(s) {
+  let t = s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (t.length === 16) t = "NL" + t;
+  if (t.length !== 18 || !t.startsWith("NL")) return t;
+  return "NL-" + t.slice(2).match(/.{4}/g).join("-");
+}
+
+// null for an unknown code, otherwise { survey: "<url>" } for research participants or { survey: "" } for everyone else.
+async function lookup(code) {
+  const subtle = window.crypto && window.crypto.subtle;
+  if (!subtle) throw new Error("unsupported");
+  const base = await subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveBits"]);
+  const bits = new Uint8Array(await subtle.deriveBits(
+    { name: "PBKDF2", salt: b64(DATA.salt), iterations: DATA.iter, hash: "SHA-256" }, base, 512));
+  const entry = DATA.entries[hex(bits.slice(0, 16))];
+  if (!entry) return null;
+  const key = await subtle.importKey("raw", bits.slice(32, 64), "AES-GCM", false, ["decrypt"]);
+  const inner = JSON.parse(new TextDecoder().decode(
+    await subtle.decrypt({ name: "AES-GCM", iv: b64(entry.iv) }, key, b64(entry.ct))));
+  return { survey: /^https:\/\//.test(inner.q || "") ? inner.q : "" };
+}
+
+const STEPS = ["start", "survey", "rules", "partb", "reflection"];
+const HEAD = {
+  start: ["Part B: Independent Management Decision Task", "Read this page first. Type your Part A access code to begin."],
+  survey: ["Before Part B: brief survey", ""],
+  rules: ["Part B rules", "Read these before you open Part B."],
+  partb: ["Start Part B on Brightspace", "Keep to the rules on the previous page until you have submitted."],
+  reflection: ["After Part B: educational reflection", "Everyone completes this step, whether or not they are in the research study."],
+};
+function show(step, focus = true) {
+  for (const s of STEPS) $("step-" + s).hidden = s !== step;
+  $("title").textContent = HEAD[step][0];
+  $("lede").textContent = HEAD[step][1];
+  $("lede").hidden = !HEAD[step][1];
+  $("restart").hidden = step === "start";
+  state.step = step;
+  store.set(state);
+  if (focus) { window.scrollTo(0, 0); $("title").focus({ preventScroll: true }); }
+}
+
+function prepareSurvey(url) {
+  $("survey-link").href = url;
+  $("ack-survey").checked = false;
+  $("ack-survey").disabled = true;
+  $("ack-survey-label").classList.add("is-locked");
+  $("survey-hint").hidden = false;
+  $("survey-opened").hidden = true;
+  $("next-survey").disabled = true;
+}
+
+$("entry").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const code = normalize($("code").value);
+  $("err").textContent = "";
+  if (!code) { $("err").textContent = "Type your access code first."; return; }
+  if (!CODE_RE.test(code)) {
+    $("err").textContent = "That doesn't look like an access code. Codes look like NL-XXXX-XXXX-XXXX-XXXX.";
+    return;
+  }
+  const btn = $("go");
+  btn.disabled = true; btn.classList.add("busy"); btn.textContent = "Checking…";
+  try {
+    const r = await lookup(code);
+    if (r === null) {
+      $("err").textContent = "That code doesn't match any team. Check it with your Part A partner and try again.";
+      return;
+    }
+    state = { survey: r.survey };
+    $("code").value = "";
+    if (r.survey) { prepareSurvey(r.survey); show("survey"); } else { show("rules"); }
+  } catch (err) {
+    $("err").textContent = err && err.message === "unsupported"
+      ? "This browser can't check your code. Try an up-to-date Chrome, Safari, Edge or Firefox."
+      : "Something went wrong. Reload the page and try again.";
+  } finally {
+    btn.disabled = false; btn.classList.remove("busy"); btn.textContent = "Continue";
+  }
+});
+$("code").addEventListener("input", () => { $("err").textContent = ""; });
+
+function unlockSurvey() {
+  $("ack-survey").disabled = false;
+  $("ack-survey-label").classList.remove("is-locked");
+  $("survey-hint").hidden = true;
+  $("survey-opened").hidden = false;
+}
+$("survey-link").addEventListener("click", () => { unlockSurvey(); state.opened = true; store.set(state); });
+$("ack-survey").addEventListener("change", () => { $("next-survey").disabled = !$("ack-survey").checked; });
+$("next-survey").addEventListener("click", () => { if ($("ack-survey").checked) show("rules"); });
+
+$("ack-rules").addEventListener("change", () => { $("next-rules").disabled = !$("ack-rules").checked; });
+$("next-rules").addEventListener("click", () => { if ($("ack-rules").checked) show("partb"); });
+
+$("next-partb").addEventListener("click", () => show("reflection"));
+$("skip-to-reflection").addEventListener("click", () => show("reflection"));
+
+$("restart").addEventListener("click", () => {
+  store.clear(); state = {};
+  $("ack-rules").checked = false; $("next-rules").disabled = true;
+  show("start");
+  $("code").focus();
+});
+
+// Resume where this device left off (for example after LockDown Browser closed the browser).
+(function resume() {
+  const step = STEPS.includes(state.step) ? state.step : "start";
+  if (step === "survey") {
+    if (!state.survey) { show("start", false); return; }
+    prepareSurvey(state.survey);
+    if (state.opened) unlockSurvey();
+  }
+  show(step, false);
+})();
+</script>
+</body>
+</html>
